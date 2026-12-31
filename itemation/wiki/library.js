@@ -716,8 +716,8 @@ const db = {
   ],
   commands: [
     [
-      "x2open",
-      "/x2open [redeem]",
+      "itemationopen",
+      "/itemationopen [redeem]",
       "Check a held shop card or exchange it for playable equipment",
     ],
     [
@@ -728,7 +728,7 @@ const db = {
     [
       "lantern",
       "/lantern list | status | verify | cards | give <player> <entry> | wear <player> <suit or hat> | piece <player> <suit> <head|chest|legs|feet> | pair <player> <blade>",
-      "List and issue installed Lanternworks content",
+      "List and issue installed Itemation content",
     ],
     [
       "parade",
@@ -736,14 +736,14 @@ const db = {
       "Link or leave a Tangerine Parade team",
     ],
     [
-      "x2signal",
-      "/x2signal status | <pulse|on|off|check|pose|clear> <player or entity UUID> [ticks]",
+      "itemation",
+      "/itemation status | <pulse|on|off|check|pose|clear> <player or entity UUID> [ticks]",
       "Inspect or cue a single actor",
     ],
-    ["x2skin", "/x2skin <on|off>", "Use your own arm skin with the X2 shader"],
+    ["itemationskin", "/itemationskin <on|off>", "Use your own arm skin with the Itemation shader"],
     [
-      "x2hands",
-      "/x2hands status | test | bind <player> <rig> | give <player> <rig> | choose <player> <rig> | play <player> <clip> | check <player> | stop <player> | skin <player> <on|off>",
+      "itemationhands",
+      "/itemationhands status | test | bind <player> <rig> | give <player> <rig> | choose <player> <rig> | play <player> <clip> | check <player> | stop <player> | skin <player> <on|off>",
       "Play or issue a configured first-person rig",
     ],
   ],

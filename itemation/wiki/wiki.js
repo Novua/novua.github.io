@@ -41,8 +41,8 @@ const pages = {
       para(
         "With a matching arm reader and compatible item, request your own skin. Turn it off to return to the supplied sleeve.",
       ) +
-        code("/x2skin on") +
-        code("/x2skin off"),
+        code("/itemationskin on") +
+        code("/itemationskin off"),
     ) +
     sec(
       "Wear a set",
@@ -94,8 +94,8 @@ const pages = {
       "Run the first command to check the reward. Read the result before continuing.",
       "Run the second command only if you want to consume one card and receive its contents.",
     ]) +
-    code("/x2open") +
-    code("/x2open redeem") +
+    code("/itemationopen") +
+    code("/itemationopen redeem") +
     note(
       "Redemption consumes one card. If it fails, check the active hand, available space, game mode and pack availability before retrying.",
     ) +
@@ -127,22 +127,22 @@ const pages = {
       ["Permission", "Default", "What it controls"],
       [
         [
-          "x2signal.manage",
+          "itemation.manage",
           "Operator",
           "Equipment, signals, rig management and Director commands",
         ],
-        ["lanternworks.cards", "Everyone", "Card inspection and redemption"],
-        ["lanternworks.place", "Everyone", "Placement when enabled"],
+        ["itemation.cards", "Everyone", "Card inspection and redemption"],
+        ["itemation.place", "Everyone", "Placement when enabled"],
         [
-          "lanternworks.combat",
+          "itemation.combat",
           "Everyone",
           "Eligible ability effects when enabled",
         ],
-        ["lanternworks.parade", "Everyone", "Team commands and participation"],
+        ["itemation.parade", "Everyone", "Team commands and participation"],
       ],
     ) +
     note(
-      "Keep the management permission with trusted operators. Players can use /x2skin for their own arm when the matching reader is installed.",
+      "Keep the management permission with trusted operators. Players can use /itemationskin for their own arm when the matching reader is installed.",
     ) +
     db.commands
       .map(([c, usage, desc]) =>
@@ -151,9 +151,9 @@ const pages = {
       .join("") +
     sec(
       "Test one wearer",
-      code("/x2signal pulse PLAYER 40") +
-        code("/x2signal pose PLAYER 5 40") +
-        code("/x2signal clear PLAYER") +
+      code("/itemation pulse PLAYER 40") +
+        code("/itemation pose PLAYER 5 40") +
+        code("/itemation clear PLAYER") +
         para(
           "A 40-tick pulse lasts two seconds at 20 TPS. Pose takes a frame from 0 to 39, then an optional duration of 1 to 1,200 ticks. Clear releases the override.",
         ),
@@ -163,7 +163,7 @@ const pages = {
     sec(
       "Before the update",
       ol([
-        "Back up the world and X2Signal folder while the test server is stopped. Save the active client pack order, the plugin build and the pack versions together.",
+        "Back up the world and Itemation folder while the test server is stopped. Save the active client pack order, the plugin build and the pack versions together.",
         "Export to a new destination. Run check.py on that output. Compare IDs and choose a single installation route.",
         "Replace the relevant test volumes as a set. Keep the old versions outside packs. Never edit a compiled ZIP by hand. Its digest must match.",
       ]),
@@ -208,7 +208,7 @@ const pages = {
       ],
       [
         "The hand is frozen or says Clip unavailable",
-        "Use /x2hands check PLAYER with the issued item selected. Check the exact clip name, overlay, rig ID and duration. A renamed item needs its own generated resource files.",
+        "Use /itemationhands check PLAYER with the issued item selected. Check the exact clip name, overlay, rig ID and duration. A renamed item needs its own generated resource files.",
         "hands",
       ],
       [
@@ -223,7 +223,7 @@ const pages = {
       ],
       [
         "The sleeve shows heads or wrong skin",
-        "Try /x2skin off. Check that this rig supports the arm reader and your matching base resources are enabled. Test a classic and slim profile.",
+        "Try /itemationskin off. Check that this rig supports the arm reader and your matching base resources are enabled. Test a classic and slim profile.",
         "play",
       ],
       [
@@ -261,16 +261,16 @@ const pages = {
       .join(""),
 };
 const explain = {
-  x2open: "Inspect first. Redeem consumes a card.",
+  itemationopen: "Inspect first. Redeem consumes a card.",
   firelight:
     "Preview is for visuals. Cast can apply gameplay effects. Export writes new Director files. Reload refreshes scores and the Mythic connection.",
   lantern:
     "Use list for valid keys and verify to check stacks without issuing them. Wear needs empty equipment slots. Piece takes head, chest, legs or feet.",
   parade: "Hold a baton. Use /parade start to return after leaving.",
-  x2signal:
+  itemation:
     "Target an exact online name or loaded living entity UUID. Pose takes a frame and optionally a duration. Clear releases manual overrides.",
-  x2skin: "Only affects the caller. Requires a compatible arm reader.",
-  x2hands:
+  itemationskin: "Only affects the caller. Requires a compatible arm reader.",
+  itemationhands:
     "Give needs space. Bind changes the held item, so use a spare. Choose is limited to demo-cycle. Select the issued rig before play or check.",
 };
 const settings = [
@@ -617,17 +617,17 @@ pages.welcome = () =>
     ),
   ) +
   para(
-    "These pages use the Java 26.3 development build. The plugin folder is named X2Signal. Wildcrest and the workshop examples are separate content packs. The studio previews show their motion outside Minecraft.",
+    "These pages use the Java 26.3 development build. Server files live in <code>plugins/Itemation/</code>. Wildcrest and the workshop examples are separate content packs. The studio previews show their motion outside Minecraft.",
   );
 pages.setup = () =>
   para(
-    "Use a private test server first. Check the versions that came with your plugin and add-on. The configuration reference here follows X2Signal 1.2.4-fourcuts on Paper 26.3.",
+    "Use a private test server first. Check the versions that came with your plugin and add-on. The configuration reference here follows Itemation 1.2.5 on Paper 26.3.",
   ) +
   sec(
     "Install the base",
     ol([
-      "Back up the server. Stop Paper and put your supplied core JAR in <code>plugins/</code>. Start once, check the startup log and stop again.",
-      "Open <code>plugins/X2Signal/</code>. Keep a copy of config.yml and hands.yml before merging anything.",
+      "Back up the server. Stop Paper and install <code>plugins/Itemation.jar</code>. Start once, run <code>/itemation status</code> and stop again.",
+      "Open <code>plugins/Itemation/</code>. Keep a copy of config.yml and hands.yml before merging anything.",
       "Add one compatible pack. Choose the route below that matches its contents. Restart Paper and check the log for duplicate IDs.",
     ]),
   ) +
@@ -638,7 +638,7 @@ pages.setup = () =>
       [
         [
           "Catalogue volume",
-          "Put the intact volume ZIP with volume.properties in plugins/X2Signal/packs/. Keep one version per ID.",
+          "Put the intact volume ZIP with volume.properties in plugins/Itemation/packs/. Keep one version per ID.",
         ],
         [
           "Hand rig",
@@ -662,14 +662,14 @@ pages.setup = () =>
   sec(
     "Set the client pack order",
     para(
-      "Enable Lanternworks-Resources.zip generated under plugins/X2Signal. Put the compatible add-on overlay above it and the local reader above both. When serving a merged pack, update its download and SHA-1 with each change. Reconnect with resources enabled.",
+      "Enable Itemation-Resources.zip generated under plugins/Itemation. Put the compatible add-on overlay above it and the local reader above both. When serving a merged pack, update its download and SHA-1 with each change. Reconnect with resources enabled.",
     ),
   ) +
   sec(
     "Check the install",
     code("/lantern status") +
       code("/lantern verify") +
-      code("/x2hands test") +
+      code("/itemationhands test") +
       check(
         "Confirm expected entries in the log. If an add-on uses its own commands, check those too.",
       ),
@@ -712,16 +712,16 @@ pages.build = () =>
     "4. Bake the poses",
     code("python single.py Work/oak_blade Work/Build") +
       para(
-        "The output includes hands.yml and Resources.zip. On the stopped test instance, merge the new rig into plugins/X2Signal/hands.yml. Keep only one rigs heading. Enable the new resources above the base, then start the server.",
+        "The output includes hands.yml and Resources.zip. On the stopped test instance, merge the new rig into plugins/Itemation/hands.yml. Keep only one rigs heading. Enable the new resources above the base, then start the server.",
       ),
   ) +
   sec(
     "5. Try it",
-    code("/x2hands give PLAYER oak_blade") +
+    code("/itemationhands give PLAYER oak_blade") +
       para(
         "Replace PLAYER with the online name. Select the new item before running the next command.",
       ) +
-      code("/x2hands play PLAYER attack") +
+      code("/itemationhands play PLAYER attack") +
       check(
         "Switch hands and compare first person with the view another player sees. Inspect the grip while moving.",
       ),
@@ -854,14 +854,14 @@ pages.files = () =>
   sec(
     "Server files",
     table(
-      ["Path under plugins/X2Signal", "Use"],
+      ["Path under plugins/Itemation", "Use"],
       [
         ["config.yml", "Signal routes, clocks and effect budgets."],
         ["hands.yml", "Rig IDs, clips and input mappings."],
         ["packs/", "Registered catalogue volumes only."],
-        ["Lanternworks-Resources.zip", "Generated client resources."],
+        ["Itemation-Resources.zip", "Generated client resources."],
         [
-          "Lanternworks-Resources.sha1",
+          "Itemation-Resources.sha1",
           "Digest for the generated resource file.",
         ],
       ],
@@ -1037,9 +1037,9 @@ function commands() {
   function cmd() {
     let u = $("who").value;
     $("result").innerHTML = /^[a-zA-Z0-9_]{1,16}$/.test(u)
-      ? code("/x2hands give " + u + " " + $("what").value) +
+      ? code("/itemationhands give " + u + " " + $("what").value) +
         "Select the issued item." +
-        code("/x2hands play " + u + " " + $("action").value)
+        code("/itemationhands play " + u + " " + $("action").value)
       : "Enter a valid username.";
   }
   $("what").onchange = () => {
