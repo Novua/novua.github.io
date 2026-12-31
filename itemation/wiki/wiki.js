@@ -41,8 +41,8 @@ const pages = {
       para(
         "With a matching arm reader and compatible item, request your own skin. Turn it off to return to the supplied sleeve.",
       ) +
-        code("/itemationskin on") +
-        code("/itemationskin off"),
+        code("/itemation skin on") +
+        code("/itemation skin off"),
     ) +
     sec(
       "Wear a set",
@@ -94,8 +94,8 @@ const pages = {
       "Run the first command to check the reward. Read the result before continuing.",
       "Run the second command only if you want to consume one card and receive its contents.",
     ]) +
-    code("/itemationopen") +
-    code("/itemationopen redeem") +
+    code("/itemation open") +
+    code("/itemation open redeem") +
     note(
       "Redemption consumes one card. If it fails, check the active hand, available space, game mode and pack availability before retrying.",
     ) +
@@ -142,7 +142,7 @@ const pages = {
       ],
     ) +
     note(
-      "Keep the management permission with trusted operators. Players can use /itemationskin for their own arm when the matching reader is installed.",
+      "Run /itemation for help. Press Tab to see the actions available to you. Keep the management permission with trusted operators. Players can use /itemation skin for their own arm when the matching reader is installed.",
     ) +
     db.commands
       .map(([c, usage, desc]) =>
@@ -208,7 +208,7 @@ const pages = {
       ],
       [
         "The hand is frozen or says Clip unavailable",
-        "Use /itemationhands check PLAYER with the issued item selected. Check the exact clip name, overlay, rig ID and duration. A renamed item needs its own generated resource files.",
+        "Use /itemation hands check PLAYER with the issued item selected. Check the exact clip name, overlay, rig ID and duration. A renamed item needs its own generated resource files.",
         "hands",
       ],
       [
@@ -223,7 +223,7 @@ const pages = {
       ],
       [
         "The sleeve shows heads or wrong skin",
-        "Try /itemationskin off. Check that this rig supports the arm reader and your matching base resources are enabled. Test a classic and slim profile.",
+        "Try /itemation skin off. Check that this rig supports the arm reader and your matching base resources are enabled. Test a classic and slim profile.",
         "play",
       ],
       [
@@ -261,7 +261,7 @@ const pages = {
       .join(""),
 };
 const explain = {
-  itemationopen: "Inspect first. Redeem consumes a card.",
+  "itemation open": "Inspect first. Redeem consumes a card.",
   firelight:
     "Preview is for visuals. Cast can apply gameplay effects. Export writes new Director files. Reload refreshes scores and the Mythic connection.",
   lantern:
@@ -269,8 +269,8 @@ const explain = {
   parade: "Hold a baton. Use /parade start to return after leaving.",
   itemation:
     "Target an exact online name or loaded living entity UUID. Pose takes a frame and optionally a duration. Clear releases manual overrides.",
-  itemationskin: "Only affects the caller. Requires a compatible arm reader.",
-  itemationhands:
+  "itemation skin": "Only affects the caller. Requires a compatible arm reader.",
+  "itemation hands":
     "Give needs space. Bind changes the held item, so use a spare. Choose is limited to demo-cycle. Select the issued rig before play or check.",
 };
 const settings = [
@@ -621,7 +621,7 @@ pages.welcome = () =>
   );
 pages.setup = () =>
   para(
-    "Use a private test server first. Check the versions that came with your plugin and add-on. The configuration reference here follows Itemation 1.2.5 on Paper 26.3.",
+    "Use a private test server first. Check the versions that came with your plugin and add-on. The configuration reference here follows Itemation 1.2.6 on Paper 26.3.",
   ) +
   sec(
     "Install the base",
@@ -669,7 +669,7 @@ pages.setup = () =>
     "Check the install",
     code("/lantern status") +
       code("/lantern verify") +
-      code("/itemationhands test") +
+      code("/itemation hands test") +
       check(
         "Confirm expected entries in the log. If an add-on uses its own commands, check those too.",
       ),
@@ -717,11 +717,11 @@ pages.build = () =>
   ) +
   sec(
     "5. Try it",
-    code("/itemationhands give PLAYER oak_blade") +
+    code("/itemation hands give PLAYER oak_blade") +
       para(
         "Replace PLAYER with the online name. Select the new item before running the next command.",
       ) +
-      code("/itemationhands play PLAYER attack") +
+      code("/itemation hands play PLAYER attack") +
       check(
         "Switch hands and compare first person with the view another player sees. Inspect the grip while moving.",
       ),
@@ -1037,9 +1037,9 @@ function commands() {
   function cmd() {
     let u = $("who").value;
     $("result").innerHTML = /^[a-zA-Z0-9_]{1,16}$/.test(u)
-      ? code("/itemationhands give " + u + " " + $("what").value) +
+      ? code("/itemation hands give " + u + " " + $("what").value) +
         "Select the issued item." +
-        code("/itemationhands play " + u + " " + $("action").value)
+        code("/itemation hands play " + u + " " + $("action").value)
       : "Enter a valid username.";
   }
   $("what").onchange = () => {

@@ -716,8 +716,8 @@ const db = {
   ],
   commands: [
     [
-      "itemationopen",
-      "/itemationopen [redeem]",
+      "itemation open",
+      "/itemation open [redeem]",
       "Check a held shop card or exchange it for playable equipment",
     ],
     [
@@ -737,13 +737,13 @@ const db = {
     ],
     [
       "itemation",
-      "/itemation status | <pulse|on|off|check|pose|clear> <player or entity UUID> [ticks]",
+      "/itemation help | status | <pulse|on|off|check|pose|clear> <player or entity UUID> [ticks]",
       "Inspect or cue a single actor",
     ],
-    ["itemationskin", "/itemationskin <on|off>", "Use your own arm skin with the Itemation shader"],
+    ["itemation skin", "/itemation skin <on|off>", "Use your own arm skin with the Itemation shader"],
     [
-      "itemationhands",
-      "/itemationhands status | test | bind <player> <rig> | give <player> <rig> | choose <player> <rig> | play <player> <clip> | check <player> | stop <player> | skin <player> <on|off>",
+      "itemation hands",
+      "/itemation hands status | test | bind <player> <rig> | give <player> <rig> | choose <player> <rig> | play <player> <clip> | check <player> | stop <player> | skin <player> <on|off>",
       "Play or issue a configured first-person rig",
     ],
   ],
