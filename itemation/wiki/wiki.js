@@ -1105,7 +1105,9 @@ function render() {
           n +
           "</span></a>",
       )
-      .join("") + '<div class="version">Java Edition &nbsp; 26.3</div>';
+      .join("") +
+    '<h4>Performance</h4><a href="stress/">' + art("kp_ember") +
+    '<span>Armour stress test</span></a><div class="version">Java Edition &nbsp; 26.3</div>';
   $("article").innerHTML =
     (k === "welcome"
       ? ""
@@ -1174,6 +1176,8 @@ $("find").oninput = () => {
         .includes(q),
     )
     .map(([, k, t]) => '<a href="#' + k + '">' + t + "</a>");
+  if ("performance fps benchmark armour stress test shaders firelight players".includes(q))
+    list.push('<a href="stress/">Armour stress test</a>');
   let hits = db.samples
     .filter((x) =>
       [x.name, x.id, x.collection, x.type, x.clip]

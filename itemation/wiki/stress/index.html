@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Armour stress test · Itemation Wiki</title>
+  <meta name="description" content="Compare Minecraft FPS with and without Firelight shaders for 2 to 200 players wearing animated Itemation armour and weapons.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../wiki.css">
+  <link rel="stylesheet" href="stress.css">
+  <script defer src="stress.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a href="/" class="brand"><img src="/images/logo.png" width="36" height="36" alt="Novua"></a>
+  <span class="split"></span><a href="../" class="brand">ITEMATION</a><span class="edition">Wiki</span>
+  <a class="return" href="../">← All topics</a>
+</div></header>
+<main>
+  <div class="crumb"><a href="../">Itemation</a> &nbsp; / &nbsp; Performance</div>
+  <h1>Animated gear stress test</h1>
+  <p class="benchmark-intro">How does Minecraft handle a crowd in full animated armour? At 100 players, this laptop averaged <strong class="off">66.95 FPS without shaders</strong> and <strong class="on">28.88 FPS with Firelight</strong>.</p>
+  <div class="conditions"><strong>Real-world conditions.</strong> The laptop was running hot with many background tasks active. A cooler laptop or a lighter workload may give you higher frame rates. The test didn’t isolate the effect of heat or background tasks.</div>
+  <section class="chart" aria-labelledby="chart-title">
+    <div class="legend"><h2 id="chart-title">Average FPS</h2><span class="off">Shaders off</span><span class="on">Firelight on</span></div>
+    <div id="plot">
+      <svg aria-hidden="true" width="100%" height="100%"></svg>
+      <div id="points" role="group" aria-label="Player counts. Use the arrow keys to explore and Enter to compare screenshots."></div>
+      <div id="tip" hidden></div>
+    </div>
+    <div class="axis">Visible players</div>
+    <div class="guide">Hover for both values. Select a point to compare screenshots. Each step marks one tested crowd size.</div>
+    <noscript>See the table below for all measurements.</noscript>
+  </section>
+  <section id="comparison" aria-labelledby="comparison-title">
+    <div class="controls">
+      <h2 id="comparison-title" aria-live="polite">200 players</h2>
+      <button id="prev" aria-label="Previous crowd size">←</button>
+      <button id="next" aria-label="Next crowd size">→</button>
+    </div>
+    <div id="shots"></div>
+    <p class="note">Open either screenshot at full size. The F3 counter shows a single reading close to the average for that run.</p>
+  </section>
+  <section class="details">
+    <div>
+      <h2>Results by crowd size</h2>
+      <table aria-label="Time-weighted average frames per second">
+        <thead><tr><th>Players</th><th class="off">Shaders off</th><th class="on">Firelight on</th></tr></thead>
+        <tbody><tr><td>2</td><td>118.26</td><td>79.87</td></tr>
+<tr><td>5</td><td>116.67</td><td>74.26</td></tr>
+<tr><td>10</td><td>113.74</td><td>65.93</td></tr>
+<tr><td>20</td><td>110.88</td><td>59.47</td></tr>
+<tr><td>30</td><td>103.32</td><td>52.72</td></tr>
+<tr><td>40</td><td>99.84</td><td>46.89</td></tr>
+<tr><td>50</td><td>94.63</td><td>42.23</td></tr>
+<tr><td>100</td><td>66.95</td><td>28.88</td></tr>
+<tr><td>200</td><td>45.57</td><td>16.73</td></tr></tbody>
+      </table>
+      <p><a href="summary.csv" download>Summary CSV ↓</a> &nbsp; <a href="readings.csv" download>Raw readings ↓</a></p>
+    </div>
+    <div>
+      <h2>How the test worked</h2>
+      <p>Minecraft Java 26.3 ran on an RTX 5050 Laptop GPU at 1872 × 1177 with an eight-chunk render distance, VSync off and a 120 FPS cap. That cap limits what the smaller crowds can tell us about peak performance.</p>
+      <p>A local Paper server sent simulated players to one focused client. Each wore one of five Citadel Watch sets with four armour pieces and a weapon looping its attack animation. The server updated helmets and weapons every tick, starting each animation at a different point in its loop.</p>
+      <p>Both runs used Fabulously Optimized, Sodium, Iris and the same Itemation resource pack. We switched off the Firelight shader pack for the second run. Itemation’s core armour shaders stayed active.</p>
+      <p>We kept the camera fixed and verified the visible player count in F3. For each size we waited five seconds, then sampled the F3 counter about five times per second for ten seconds. Each reading contributes to the average for as long as it stayed on screen.</p>
+      <p>Each point represents one run. It measures the whole scene on this client. It can’t tell you how many connections a server can handle or isolate the cost of the gear alone.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
