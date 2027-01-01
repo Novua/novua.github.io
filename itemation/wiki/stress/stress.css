@@ -17,7 +17,7 @@ svg{display:block;overflow:visible}
 svg text{font:14px "Segoe UI",sans-serif;fill:#bdbdc6}
 #points{position:absolute;inset:0;display:flex}
 #points button{width:calc(100% / 9);position:relative;padding:0;background:none;border:none;touch-action:manipulation;color:#d5d5da;border-radius:0}
-#points button span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:15px}
+#points button span{white-space:nowrap;position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:15px}
 #points button[aria-pressed=true] span{color:var(--gold);font-weight:700;border-bottom:2px solid}
 #points button:hover,#points button:focus-visible{background:#ffffff08}
 #tip{pointer-events:none;position:absolute;z-index:2;background:#0b0b0ef7;border:1px solid #505057;padding:9px 13px;border-radius:5px;box-shadow:0 4px 14px #0007;line-height:1.55;font-size:14px;width:183px}
